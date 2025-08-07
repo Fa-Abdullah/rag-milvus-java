@@ -1,14 +1,17 @@
-package com.teamname;
-
 public class RagEngine {
-    private MilvusService milvusService;
+    Document doc;
 
-    public RagEngine(MilvusService milvusService) {
-        this.milvusService = milvusService;
+    public RagEngine(Document doc) {
+        this.doc = doc;
     }
 
-    public String getAnswer(String question) {
-        // كود البحث الذكي
-        return "الإجابة";
+    public String retrieve(String query) {
+        String[] paragraphs = doc.content.split("(\r?\n){2,}");
+        for (String para : paragraphs) {
+            if (para.toLowerCase().contains(query.toLowerCase())) {
+                return para.trim();
+            }
+        }
+        return paragraphs.length > 0 ? paragraphs[0].trim() : "";
     }
 }
